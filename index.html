@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kane Neubauer — Educator · Linguist · Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1714;--parchment:#f6f2ec;--warm:#e8e0d4;--cream:#faf8f5;--accent:#8b4513;--accent-light:#c4854a;--accent-subtle:rgba(139,69,19,.08);--accent-hover:#a0522d;--muted:#7a7168;--divider:#d6cec3;--shadow:rgba(26,23,20,.06);--shadow-md:rgba(26,23,20,.1);--teal:#1a6b5a;--teal-subtle:rgba(26,107,90,.08);--teal-light:#2a9d8f;--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;--max-w:1200px;--section-pad:clamp(4rem,8vw,7rem)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);color:var(--ink);background:var(--parchment);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent-light);color:#fff}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(246,242,236,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--divider);transition:box-shadow .3s ease}
+nav.scrolled{box-shadow:0 2px 20px var(--shadow-md)}
+.nav-inner{max-width:var(--max-w);margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center;height:64px}
+.nav-logo{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:.15rem;list-style:none}
+.nav-links a{font-size:.78rem;font-weight:500;color:var(--muted);text-decoration:none;padding:.45rem .7rem;border-radius:6px;transition:all .2s ease;letter-spacing:.02em;text-transform:uppercase}
+.nav-links a:hover{color:var(--ink);background:var(--accent-subtle)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s ease}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:6rem 2rem 4rem;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30%;right:-15%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(139,69,19,.06) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--divider),transparent)}
+.hero-inner{max-width:var(--max-w);margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-text{animation:fadeUp 1s ease both}
+.hero-eyebrow{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.15em;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--font-display);font-size:clamp(3rem,5.5vw,4.5rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-desc{font-size:1.05rem;color:var(--muted);max-width:480px;margin-bottom:2.5rem;line-height:1.75}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;font-family:var(--font-body);font-size:.88rem;font-weight:600;border-radius:8px;text-decoration:none;transition:all .25s ease;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 4px 16px rgba(139,69,19,.25)}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--divider)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-visual{display:flex;flex-direction:column;align-items:center;gap:2rem;animation:fadeUp 1s .2s ease both}
+.profile-photo-wrap{width:220px;height:220px;border-radius:50%;overflow:hidden;border:4px solid var(--divider);box-shadow:0 8px 40px var(--shadow);position:relative;background:var(--warm)}
+.profile-photo-wrap img{width:100%;height:100%;object-fit:cover}
+.profile-photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:4rem;font-weight:700;color:var(--accent-light);opacity:.45;background:linear-gradient(135deg,var(--warm),var(--cream))}
+.hero-card{background:var(--cream);border:1px solid var(--divider);border-radius:16px;padding:2rem;width:100%;max-width:400px;box-shadow:0 8px 40px var(--shadow),0 1px 3px var(--shadow);position:relative}
+.hero-card::before{content:'';position:absolute;top:-1px;left:2rem;right:2rem;height:3px;background:linear-gradient(to right,var(--accent),var(--accent-light));border-radius:0 0 4px 4px}
+.card-label{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:1rem}
+.card-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem}
+.card-stat-number{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--accent);line-height:1.1}
+.card-stat-desc{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+.card-languages{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:1rem;border-top:1px solid var(--divider)}
+.lang-tag{font-size:.7rem;font-weight:600;padding:.3rem .65rem;border-radius:100px;background:var(--accent-subtle);color:var(--accent);letter-spacing:.02em}
+section{padding:var(--section-pad) 2rem}
+.section-inner{max-width:var(--max-w);margin:0 auto}
+.section-header{margin-bottom:3.5rem}
+.section-number{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem}
+.section-number::after{content:'';flex:1;max-width:80px;height:1px;background:var(--accent);opacity:.4}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.section-subtitle{font-size:1.05rem;color:var(--muted);margin-top:.75rem;max-width:620px;line-height:1.7}
+.alt-bg{background:var(--cream)}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.edu-card{background:var(--parchment);border:1px solid var(--divider);border-radius:12px;padding:1.75rem;transition:all .3s ease}
+.alt-bg .edu-card{background:var(--parchment)}
+.edu-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px var(--shadow-md)}
+.edu-card .date{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.edu-card h3{font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin:.5rem 0 .25rem;line-height:1.25}
+.edu-card .school{font-size:.88rem;color:var(--muted)}
+.edu-card .location{font-size:.78rem;color:var(--muted);opacity:.7;margin-top:.1rem}
+.edu-badge{display:inline-block;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:.25rem .55rem;border-radius:4px;background:var(--accent);color:#fff;margin-bottom:.6rem}
+.timeline{position:relative}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--divider))}
+.timeline-item{padding-left:3rem;padding-bottom:2.5rem;position:relative}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item::before{content:'';position:absolute;left:-5px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--parchment)}
+.timeline-item.current::before{box-shadow:0 0 0 4px rgba(139,69,19,.15)}
+.tl-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.25rem}
+.tl-org{font-family:var(--font-display);font-size:1.35rem;font-weight:700;line-height:1.25}
+.tl-location{font-size:.82rem;color:var(--muted)}
+.tl-role{font-size:.95rem;font-weight:600;color:var(--accent);margin-bottom:.1rem}
+.tl-date{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em;margin-bottom:.6rem}
+.tl-bullets{list-style:none}
+.tl-bullets li{position:relative;padding-left:1.25rem;margin-bottom:.45rem;font-size:.9rem;color:#4a453e;line-height:1.6}
+.tl-bullets li::before{content:'—';position:absolute;left:0;color:var(--accent-light);font-weight:700}
+.portfolio-nav{display:flex;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.portfolio-tab{padding:.75rem 1.5rem;border:2px solid var(--divider);border-radius:10px;background:transparent;font-family:var(--font-body);font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .25s ease}
+.portfolio-tab:hover{border-color:var(--accent-light);color:var(--ink)}
+.portfolio-tab.active-principal{border-color:var(--accent);background:var(--accent);color:#fff}
+.portfolio-tab.active-dse{border-color:var(--teal);background:var(--teal);color:#fff}
+.portfolio-panel{display:none}
+.portfolio-panel.active{display:block}
+.portfolio-intro{padding:2rem;border-radius:14px;margin-bottom:2.5rem;display:flex;align-items:flex-start;gap:1.5rem}
+.portfolio-intro.principal-intro{background:var(--accent-subtle);border:1px solid rgba(139,69,19,.15)}
+.portfolio-intro.dse-intro{background:var(--teal-subtle);border:1px solid rgba(26,107,90,.15)}
+.portfolio-intro-icon{font-size:2.5rem;flex-shrink:0;line-height:1}
+.portfolio-intro h3{font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:.4rem}
+.portfolio-intro p{font-size:.92rem;color:var(--muted);line-height:1.7}
+.standard-item{border:1px solid var(--divider);border-radius:12px;margin-bottom:1rem;overflow:hidden;background:var(--parchment);transition:all .25s ease}
+.alt-bg .standard-item{background:var(--cream)}
+.standard-item:hover{border-color:var(--accent-light)}
+.standard-item.dse-item:hover{border-color:var(--teal-light)}
+.standard-header{padding:1.25rem 1.5rem;cursor:pointer;display:flex;align-items:center;gap:1rem;user-select:none;transition:background .2s ease}
+.standard-header:hover{background:rgba(0,0,0,.015)}
+.standard-num{font-family:var(--font-mono);font-size:.7rem;font-weight:500;color:#fff;background:var(--accent);width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0}
+.dse-item .standard-num{background:var(--teal)}
+.standard-header h3{font-family:var(--font-display);font-size:1.15rem;font-weight:700;flex:1}
+.standard-toggle{font-size:1.2rem;color:var(--muted);transition:transform .3s ease;flex-shrink:0}
+.standard-item.open .standard-toggle{transform:rotate(180deg)}
+.standard-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.standard-item.open .standard-body{max-height:5000px}
+.standard-content{padding:0 1.5rem 1.5rem}
+.artifacts-label{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.75rem}
+.dse-item .artifacts-label{color:var(--teal)}
+.artifact-card{background:var(--cream);border:1px solid var(--divider);border-radius:10px;padding:1.15rem 1.25rem;margin-bottom:.75rem;transition:all .2s ease}
+.alt-bg .artifact-card{background:var(--parchment)}
+.artifact-card:hover{border-color:var(--accent-light);transform:translateX(4px)}
+.dse-item .artifact-card:hover{border-color:var(--teal-light)}
+.artifact-card h4{font-size:.9rem;font-weight:600;margin-bottom:.3rem;line-height:1.35}
+.artifact-card p{font-size:.82rem;color:var(--muted);line-height:1.6}
+.reflection-block{margin-top:1.25rem;padding:1.25rem;border-radius:10px;background:rgba(139,69,19,.04);border-left:3px solid var(--accent)}
+.dse-item .reflection-block{background:rgba(26,107,90,.04);border-left-color:var(--teal)}
+.reflection-label{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem}
+.dse-item .reflection-label{color:var(--teal)}
+.reflection-block p{font-size:.88rem;color:#4a453e;line-height:1.7}
+.license-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.license-item{display:flex;align-items:flex-start;gap:.85rem;padding:1.15rem;background:var(--cream);border:1px solid var(--divider);border-radius:10px;transition:all .25s ease}
+.license-item:hover{border-color:var(--accent-light);transform:translateY(-2px)}
+.license-icon{width:36px;height:36px;border-radius:8px;background:var(--accent-subtle);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem}
+.license-item h4{font-size:.88rem;font-weight:600;line-height:1.35}
+.license-item .in-progress{font-size:.68rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.skills-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.skill-group h3{font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.skill-group h3 span{font-size:1.1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.skill-tag{font-size:.8rem;font-weight:500;padding:.4rem .85rem;border-radius:8px;background:var(--cream);border:1px solid var(--divider);color:var(--ink);transition:all .2s ease}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent)}
+.pub-item{padding:1.75rem;background:var(--cream);border:1px solid var(--divider);border-radius:12px;margin-bottom:1.25rem;transition:all .25s ease}
+.pub-item:hover{border-color:var(--accent-light)}
+.pub-type{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:.4rem}
+.pub-item h3{font-family:var(--font-display);font-size:1.15rem;font-weight:600;font-style:italic;line-height:1.4;margin-bottom:.35rem}
+.pub-meta{font-size:.85rem;color:var(--muted)}
+.org-list{columns:2;column-gap:2rem;list-style:none}
+.org-list li{padding:.7rem 0;border-bottom:1px solid var(--divider);font-size:.9rem;display:flex;align-items:center;gap:.6rem;break-inside:avoid}
+.org-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.contact-section{background:var(--ink);color:var(--parchment);text-align:center}
+.contact-section .section-number{color:var(--accent-light)}
+.contact-section .section-number::after{background:var(--accent-light)}
+.contact-section .section-title{color:var(--parchment)}
+.contact-section .section-subtitle{color:rgba(246,242,236,.6);margin:0 auto}
+.contact-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;margin-top:2.5rem}
+.contact-item{display:flex;align-items:center;gap:.75rem;padding:1rem 1.5rem;border:1px solid rgba(246,242,236,.12);border-radius:10px;text-decoration:none;color:var(--parchment);transition:all .25s ease}
+.contact-item:hover{border-color:var(--accent-light);background:rgba(139,69,19,.12)}
+.contact-item-icon{width:40px;height:40px;border-radius:10px;background:rgba(139,69,19,.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.contact-item span{font-size:.9rem;font-weight:500}
+footer{background:var(--ink);border-top:1px solid rgba(246,242,236,.08);padding:2rem;text-align:center;font-size:.78rem;color:rgba(246,242,236,.35)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(25px);transition:all .7s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:2.5rem}.hero-visual{order:-1}.org-list{columns:1}}
+@media(max-width:700px){.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:rgba(246,242,236,.97);backdrop-filter:blur(16px);padding:1rem;border-bottom:1px solid var(--divider)}.hamburger{display:flex}.hero{min-height:auto;padding:7rem 1.5rem 3rem}section{padding:clamp(3rem,6vw,5rem) 1.5rem}.license-grid{grid-template-columns:1fr}.edu-grid{grid-template-columns:1fr}.portfolio-intro{flex-direction:column}.profile-photo-wrap{width:160px;height:160px}.card-stats-row{grid-template-columns:repeat(3,1fr);gap:.5rem}}
+</style>
+</head>
+<body>
+
+<nav id="navbar"><div class="nav-inner">
+<a href="#" class="nav-logo">K<span>.</span> Neubauer</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#experience">Experience</a></li><li><a href="#portfolios">Portfolios</a></li><li><a href="#licenses">Licenses</a></li><li><a href="#publications">Scholarship</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+<button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</div></nav>
+
+<!-- HERO -->
+<section class="hero" id="about"><div class="hero-inner">
+<div class="hero-text">
+<div class="hero-eyebrow">Educator · Linguist · Leader</div>
+<h1>Kane<br>Neubauer</h1>
+<p class="hero-desc">Multilingual educator and instructional leader with over a decade of exeperience in immersion classrooms, special education, and school leadership — now pursuing a Ph.D. in Language, Diversity &amp; Literacy at Texas Tech University.</p>
+<div class="hero-ctas"><a href="#portfolios" class="btn btn-primary">View Portfolios ↓</a><a href="#contact" class="btn btn-outline">Get in Touch</a></div>
+</div>
+<div class="hero-visual">
+
+<div class="profile-photo-wrap"><img src="https://i.postimg.cc/NMfFQN6G/Screenshot-2026-04-03-at-12-51-07-PM.png" alt="Kane Neubauer"></div>
+<div class="hero-card">
+<div class="card-label">At a Glance</div>
+<div class="card-stats-row">
+<div><div class="card-stat-number">10+</div><div class="card-stat-desc">Years in Ed.</div></div>
+<div><div class="card-stat-number">4</div><div class="card-stat-desc">States + Intl.</div></div>
+<div><div class="card-stat-number">10+</div><div class="card-stat-desc">DPI Licenses</div></div>
+</div>
+<div class="card-languages"><span class="lang-tag">German</span><span class="lang-tag">French</span><span class="lang-tag">Spanish</span><span class="lang-tag">Mandarin</span><span class="lang-tag">ASL</span></div>
+</div>
+</div>
+</div></section>
+
+<!-- EDUCATION -->
+<section class="alt-bg" id="education"><div class="section-inner reveal">
+<div class="section-header"><div class="section-number">01 — Education</div><h2 class="section-title">Academic Foundation</h2><p class="section-subtitle">Four degrees across four institutions, grounded in linguistics, language pedagogy, and educational leadership.</p></div>
+<div class="edu-grid">
+<div class="edu-card"><span class="edu-badge">Current</span><div class="date">March 2026 – Present</div><h3>Ph.D. in Curriculum &amp; Instruction</h3><div class="school">Texas Tech University – Lubbock</div><div class="location">Language, Diversity &amp; Literacy Studies</div></div>
+<div class="edu-card"><div class="date">Aug. 2022 – May 2025</div><h3>M.A. Dual-Licensure in Educational Administration</h3><div class="school">St. Mary's University of Minnesota</div><div class="location">Minneapolis, MN</div></div>
+<div class="edu-card"><div class="date">June 2019 – March 2022</div><h3>M.Ed. in World Language Instruction</h3><div class="school">Concordia College – Moorhead</div><div class="location">Moorhead, MN</div></div>
+<div class="edu-card"><div class="date">Aug. 2013 – May 2017</div><h3>B.A. in Linguistics &amp; German</h3><div class="school">University of Wisconsin – Madison</div><div class="location">Madison, WI</div></div>
+<div class="edu-card"><div class="date">Aug. 2014 – Aug. 2016</div><h3>Study Abroad — Freiburg, Germany</h3><div class="school">Albert-Ludwigs-Universität · Pädagogische Hochschule · Sprachlehrinstitut</div><div class="location">Freiburg, Germany</div></div>
+</div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<section id="experience"><div class="section-inner reveal">
+<div class="section-header"><div class="section-number">02 — Experience</div><h2 class="section-title">Professional Journey</h2></div>
+<div class="timeline">
+<div class="timeline-item current"><div class="tl-header"><span class="tl-org">Milwaukee Public Schools</span><span class="tl-location">Milwaukee, WI</span></div><div class="tl-role">District Instructional Coach · EC SpEd Teacher · 3rd Grade Immersion Teacher</div><div class="tl-date">Aug. 2022 – Present</div><ul class="tl-bullets"><li>Operate as PBIS Chairperson, Restorative Practices Coach, and School Equity Liaison</li><li>Collect and apply behavior data to inform practices as School Discipline Champion</li><li>Assist engagement committee to address budgetary matters with administration</li></ul></div>
+<div class="timeline-item"><div class="tl-header"><span class="tl-org">DataForce by Transperfect</span><span class="tl-location">New York, NY</span></div><div class="tl-role">Computational Linguist / Language Data Annotator</div><div class="tl-date">Aug. 2024 – June 2025</div><ul class="tl-bullets"><li>Improved voice synthesis by documenting complex linguistic features</li><li>Optimized workflows by processing high-quality speech data across platforms</li><li>Reviewed and corrected pre-annotated audio to ensure training data accuracy</li><li>Verified speaker metadata and idiomatic fluency for regional language models</li></ul></div>
+<div class="timeline-item"><div class="tl-header"><span class="tl-org">O'Malley Elementary School</span><span class="tl-location">Anchorage, AK</span></div><div class="tl-role">Kindergarten Immersion Teacher</div><div class="tl-date">Aug. 2019 – May 2022</div><ul class="tl-bullets"><li>Conducted engaging in-person and online French lessons for immersion programs</li><li>Trained staff in educational technology as Elementary Technology Representative</li><li>Created, translated, and adapted district curriculum for dual-language programs</li></ul></div>
+<div class="timeline-item"><div class="tl-header"><span class="tl-org">Twin Cities German Immersion School</span><span class="tl-location">St. Paul, MN</span></div><div class="tl-role">3rd Grade Immersion Teacher · ADSIS Reading Interventionist</div><div class="tl-date">Aug. 2018 – June 2019</div><ul class="tl-bullets"><li>Applied classroom management best practices (RC, RP, Second Step, ENVoY, PBIS)</li><li>Constructed standard-aligned curricula using 21st Century World-Readiness standards</li><li>Created biliterate reading intervention plans using Educlimber</li></ul></div>
+<div class="timeline-item"><div class="tl-header"><span class="tl-org">German School of Madison</span><span class="tl-location">Madison, WI</span></div><div class="tl-role">3rd &amp; 4th Grade Teacher</div><div class="tl-date">Aug. 2017 – 2018</div><ul class="tl-bullets"><li>Coordinated school-wide testing from preschool through adult programs</li><li>Utilized educational technology to motivate students across grade levels</li><li>Administered world language framework assessments</li></ul></div>
+</div>
+</div></section>
+
+<!-- PORTFOLIOS -->
+<section class="alt-bg" id="portfolios"><div class="section-inner reveal">
+<div class="section-header"><div class="section-number">03 — Administrator Portfolios</div><h2 class="section-title">WI Administrative Licensure Evidence</h2><p class="section-subtitle">Standards-aligned artifacts and reflections demonstrating competency across all Wisconsin Administrator Standards (PI 34).</p></div>
+
+<div class="portfolio-nav">
+<button class="portfolio-tab active-principal" data-target="panel-principal" data-style="principal" onclick="switchTab(this)">🏫 Principal PK–12</button>
+<button class="portfolio-tab" data-target="panel-dse" data-style="dse" onclick="switchTab(this)">♿ Director of Special Ed &amp; Pupil Services PK–12</button>
+</div>
+
+<!-- PRINCIPAL -->
+<div id="panel-principal" class="portfolio-panel active">
+<div class="portfolio-intro principal-intro"><div class="portfolio-intro-icon">🏫</div><div><h3>Principal PK–12 Portfolio</h3><p>Evidence-based portfolio demonstrating mastery of Wisconsin Administrator Standards for building-level leadership, instructional supervision, school culture, and community engagement at Milwaukee German Immersion School.</p></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">1</div><h3>Mission, Vision, and Core Values</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Universal Screener Report</h4><p>Researched alternative universal screeners, documented program benefits and trade-offs, and recommended a more inclusive screener (i-Ready) in a formal report to administration.</p></div><div class="artifact-card"><h4>PBIS Meeting Agenda 2022–23</h4><p>Planned and led monthly PBIS meetings as Co-Chair at MGIS, focusing on school-wide goal setting around being "responsible, safe, and respectful."</p></div><div class="artifact-card"><h4>CICO Behavior Chart</h4><p>Collaborated with the school psychologist to create a bilingual (English/German) Check-In Check-Out behavior chart aligned to PBIS values, adaptable for all students.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Researching universal screeners revealed that inclusive, multilingual tools like i-Ready provide comprehensive support for individual learners. Leading PBIS meetings enabled advocacy for student safety and social-emotional wellbeing. Developing the CICO chart produced a mission-aligned, adaptable behavior management tool essential for school-wide expectations.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">2</div><h3>Ethics and Professional Norms</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Learning Team Observation Review</h4><p>Conducted a Walk-Through classroom observation of a German language arts lesson, provided constructive feedback, and documented instructional practices.</p></div><div class="artifact-card"><h4>School Psychologist Interview</h4><p>Interviewed the school psychologist on equitable implementation of special education and 504 services for underrepresented students.</p></div><div class="artifact-card"><h4>Staff Weekly Memo ("Diese Woche")</h4><p>Compiled weekly reminders for staff including playground zones, SEL lesson completion, and student spotlight nominations.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Walk-through observations built the skill of providing sensitive, constructive feedback — a core ethical responsibility. The psychologist interview underscored that providing equal opportunity is central to building leadership. The weekly memo modeled professional communication norms essential for school operations.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">3</div><h3>Equity and Cultural Responsiveness</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Homework Calendar</h4><p>Created a daily homework calendar promoting student equity and providing continuity for students who miss school.</p></div><div class="artifact-card"><h4>Data Dashboard Summary Report</h4><p>Analyzed monthly behavior data to identify discrepancies among student groups and reported findings to administration.</p></div><div class="artifact-card"><h4>LMS Professional Development Transcript</h4><p>Completed professional development on courageous conversations, race exploration, and culturally responsive teaching.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>The homework calendar promoted accountability and equity for absent students. The Data Dashboard revealed how to identify and close gaps between student groups. Professional development in courageous conversations prepared for culturally sensitive interactions with parents and families.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">4</div><h3>Curriculum, Instruction, and Assessment</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Scope and Sequence Template</h4><p>Collaborated to create a multi-subject scope and sequence template for primary grades integrating pacing guides and assessment schedules.</p></div><div class="artifact-card"><h4>Publishing Kit Order</h4><p>Ordered book publishing kits and trained teachers to promote student writing achievement and pride in published work.</p></div><div class="artifact-card"><h4>Report Card with ACTFL Standards</h4><p>Facilitated adoption of ACTFL World Readiness standards on report cards, trained teachers on integrated performance assessments.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>The scope and sequence revealed how alignment across subjects and assessments is essential — and only achieved through collaboration. Providing publishing kits created meaningful writing opportunities. Leading the ACTFL transition demonstrated that principals must guide evolving grading practices.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">5</div><h3>Care and Support</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>PBIS Passport Day Schedule</h4><p>Planned and led a school-wide PBIS Passport Day with rotation stations reinforcing district expectations.</p></div><div class="artifact-card"><h4>Laternennacht Event Assistance</h4><p>Facilitated the 2023 St. Martin's celebration — directed participants, coordinated with PTA, and built community relationships.</p></div><div class="artifact-card"><h4>PBIS Tickets T-Chart</h4><p>Created a staff reference T-chart with real examples of appropriate vs. inappropriate PBIS ticket distribution.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>PBIS Passport Day reinforced consistent expectations for students and staff. The Laternennacht event demonstrated how principals build community through public-facing leadership. The T-chart provided clear, example-based policy guidance improving the motivation system's integrity.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">6</div><h3>Professional Capacity of School Personnel</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>District Technology Summary Report</h4><p>Served as Technology Champion — ran "Tech Tuesday" trainings, troubleshot devices and interactive boards.</p></div><div class="artifact-card"><h4>German Foundation Grant Proposal</h4><p>Drafted and submitted a grant to attend the 2023 ACTFL Convention for professional development and knowledge sharing.</p></div><div class="artifact-card"><h4>MGIS Proposed Budget</h4><p>Reviewed the proposed school budget with administration and allocated remaining funds to essential materials.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Principals must be technology leaders who maximize resources and train staff. Grant funding for ACTFL demonstrated that PD investment should benefit the entire building. Budget review revealed that principals must work carefully within district allocations.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">7</div><h3>Professional Community</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Community Events Log</h4><p>Participated in and facilitated multiple community outreach events during and outside contract hours.</p></div><div class="artifact-card"><h4>Student of the Week Social Media Post</h4><p>Managed weekly PBIS student spotlight posts on school social media and coordinated staff nominations.</p></div><div class="artifact-card"><h4>MGIS Digital Business Card</h4><p>Redesigned the school's outdated business cards with a modern look aligned to the MGIS logo for community outreach.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Attending outreach events beyond contract hours deepened commitment to the school community. Social media management reinforced professionalism on public platforms. Redesigning business cards demonstrated initiative in community outreach and brand consistency.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">8</div><h3>Meaningful Engagement</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Adult German Class Flyer</h4><p>Planned and taught a 9-session adult German class for parents — offered in-person and online to maximize engagement.</p></div><div class="artifact-card"><h4>Redesigned Käferkind Slide</h4><p>Replaced phased-out Jamboard with collaborative Google Slides for weekly student spotlights.</p></div><div class="artifact-card"><h4>The "Bug" Parent Newsletter</h4><p>Reviewed, edited, and submitted the November newsletter with a new section explaining PBIS and student incentives.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>German classes for parents created meaningful family involvement in immersion. Transitioning recognition platforms showed that adapting to technology changes increases engagement. Parent newsletters are vital tools for information sharing and community building.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">9</div><h3>Operations and Management</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Playground Zoning Assignments &amp; Scheduling</h4><p>Created new teacher supervision zone assignments following playground construction, balancing safety and equitable duty distribution.</p></div><div class="artifact-card"><h4>Building Staff Meeting Agenda</h4><p>Presented on school-wide incentives, communicated Student of the Week changes, and distributed feedback surveys.</p></div><div class="artifact-card"><h4>Savvas License / Math Curriculum Request</h4><p>Reinstated expired German EnVision dual-language licenses and coordinated student materials with the district math department.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Playground zoning demonstrated how operational planning adapts to facility changes. Staff meetings provide essential communication opportunities. The curriculum license issue showed principals must proactively maintain vendor relationships and advocate for materials.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">10</div><h3>School Improvement</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Speak Up, Speak Out Safety Funds Request</h4><p>Secured a $1,000 grant for the Speak Up, Speak Out safety program and communicated plans to all staff.</p></div><div class="artifact-card"><h4>School Website Updates</h4><p>Updated outdated event postings and staff portraits, managing content permissions carefully.</p></div><div class="artifact-card"><h4>Staff Manual Updates</h4><p>Proposed changes including updated playground zoning and a land acknowledgement, presented to administration.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Securing safety grants demonstrated that principals must pursue every funding opportunity for student safety. Website management requires designated trusted staff. Staff manual updates must follow district procedures and be signed by all staff.</p></div></div></div></div>
+
+<div class="standard-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">11</div><h3>Teacher Standards</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>WI Elementary Teaching License</h4><p>Wisconsin teaching license (#1088) authorizing instruction in elementary and middle school levels, grades 1–8.</p></div></div></div></div>
+</div>
+
+<!-- DSE PORTFOLIO -->
+<div id="panel-dse" class="portfolio-panel">
+<div class="portfolio-intro dse-intro"><div class="portfolio-intro-icon">♿</div><div><h3>Director of Special Education &amp; Pupil Services PK–12 Portfolio</h3><p>Evidence documenting leadership in special education administration, IDEA compliance, IEP oversight, inclusive practices, pupil services coordination, and advocacy for students with disabilities at Milwaukee German Immersion School.</p></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">1</div><h3>Mission, Vision, and Core Values</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>2025 Inclusive CICO Behavior Chart (German)</h4><p>Collaborated with school psychologist and social worker to create a multi-language CICO chart adaptable for students with special needs, aligned to PBIS values.</p></div><div class="artifact-card"><h4>2024–25 Climate Team Minutes</h4><p>Planned and led monthly Climate Team meetings as Chairman — addressing inclusivity, goal setting, event planning, and staff development.</p></div><div class="artifact-card"><h4>2025 District Screener Report</h4><p>Evaluated universal screeners for dyslexia markers and recommended HMH Amira — a cost-neutral, district-available tool — for more inclusive early intervention.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>The multi-language behavior chart ensures multilingual students and students with special needs have equal access to self-regulation supports. Climate Team meetings created a fair community founded on shared responsibility. Recommending HMH Amira reflects mission-based leadership addressing all learners through responsive early intervention.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">2</div><h3>Ethics and Professional Norms</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>"Diese Woche" Weekly Staff Memo</h4><p>Contributed updates on playground duties, discipline resources, Climate team resources, SEL reminders, and district guidelines — promoting transparency.</p></div><div class="artifact-card"><h4>2024–25 Climate Walk-Through Rubric</h4><p>Conducted systematic classroom observations evaluating learning goals and accommodations, providing constructive instructional feedback.</p></div><div class="artifact-card"><h4>LMS District Course Transcript</h4><p>Completed LETRS certification, Act 20 training, and literacy professional development — modeling the highest standard of continued learning.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>The weekly memo promotes transparency and moral leadership communication. Systematic observations demonstrate ethical instructional leadership and constructive feedback. LETRS and Act 20 training model a leader committed to the highest professional development standards.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">3</div><h3>Equity and Cultural Responsiveness</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>2025 Second Step Tracking Template</h4><p>Created a district-wide template for tracking SEL lesson completion, enabling equitable and consistent delivery across classrooms.</p></div><div class="artifact-card"><h4>Climate Equity Liaison Role</h4><p>Served as appointed liaison — distributing culturally responsive district resources and aligning them with PBIS, Restorative Practices, and Second Step.</p></div><div class="artifact-card"><h4>Collaboration with School Psychologist</h4><p>Collaborated on Tier 3 interventions, anti-bullying unit development, CICO check-ins, and group lunches addressing marginalized students' needs.</p></div><div class="artifact-card"><h4>2024–25 Inclusive Homework Calendar</h4><p>Developed a comprehensive calendar with Tier 2/3 intervention materials, inclusive supplemental curriculum, and equitable access for all students.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>The Second Step template ensures consistent, equitable SEL delivery. As Climate Equity Liaison, district resources were adapted for school-based practices. Collaborating on bullying prevention and Tier 3 interventions reflects advocacy for marginalized students through inclusive practice.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">4</div><h3>Curriculum, Instruction, and Assessment</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>2025 Scope and Sequence with Supports</h4><p>Collaborated on a grade-level scope and sequence integrating district-approved interventions and special education supports.</p></div><div class="artifact-card"><h4>Example Completed BIP</h4><p>Developed a sample Behavior Intervention Plan for a student on an IEP, integrating academic and behavior supports for data-driven intervention planning.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>The scope and sequence with embedded special education supports demonstrates capacity for inclusive instructional planning. The sample BIP illustrates how multiple levels of IEP supports integrate into data-driven intervention planning — critical for special education leadership.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">5</div><h3>Care and Support</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>2024–25 PBIS Passport Day</h4><p>Planned and led the annual PBIS Passport Day engaging all students, teachers, and support staff in positive behavior reinforcement.</p></div><div class="artifact-card"><h4>Updated Behavior T-Chart</h4><p>Researched and updated the "mild" vs. "major" behavior T-chart adding Restorative Practices-aligned consequences and clear examples.</p></div><div class="artifact-card"><h4>Sensory Classroom Items Wishlists</h4><p>Researched sensory items, regulatory games, and inclusivity books for general education, self-contained, and speech classrooms.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>PBIS Passport Day models consistent positive reinforcement for safe learning environments. The revised T-chart provides predictable, supportive behavioral interventions through restorative approaches. Proposing sensory items demonstrates care for students with sensory difficulties across all settings.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">6</div><h3>Professional Capacity of School Personnel</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>2024 GLSC Presentation Slides</h4><p>Presented a workshop on AI in education at the German Language School Conference in Brooklyn, NY — extending professional learning nationally.</p></div><div class="artifact-card"><h4>2024–25 GIF Grant Proposal</h4><p>Completed a grant proposal to attend national conferences on best practices for supporting students with special needs.</p></div><div class="artifact-card"><h4>Data Dashboard Report on Student Behaviors</h4><p>Created a behavior referral data summary from the district dashboard and presented it to leadership for data-driven planning.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Presenting at a national conference demonstrates leadership by example while building the professional capacity of peers. Grant funding shows ability to acquire resources for professional growth. Behavior data reports support teacher development through data-driven leadership.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">7</div><h3>Professional Community</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>DSE Shadow Agenda</h4><p>Shadowed the district special education supervisor for a full day — observing IEP meetings, student services, and cross-departmental collaboration.</p></div><div class="artifact-card"><h4>DHH Teacher Observation</h4><p>Observed a Deaf and Hard-of-Hearing teacher across IEP meetings, general education inclusion, and the self-contained DHH classroom.</p></div><div class="artifact-card"><h4>Staff Website Updates</h4><p>Centralized Tier 2/3 resources, behavior and discipline tools, and the district PBIS website on the staff portal.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Shadowing the DSE supervisor revealed collaborative leadership practiced at the district level. Observing the DHH teacher reinforced inclusive instruction and cross-disciplinary coordination. Updating the staff website fosters professional community through shared tools and platforms.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">8</div><h3>Meaningful Engagement</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Redesigned Student of the Week System</h4><p>Transitioned from Jamboard to Google Slides, including the Special Education Resource Room, to feature all students.</p></div><div class="artifact-card"><h4>Adult Parent German Class Flyer</h4><p>Planned and taught a 9-session German class for parents through in-person and virtual platforms.</p></div><div class="artifact-card"><h4>"Bug Botschaft" Special Education Spotlight</h4><p>Added a "Special Education Spotlight" to the monthly newsletter explaining inclusive practices and recommending readings for families.</p></div><div class="artifact-card"><h4>FY26 Specialized Services Allocation Meeting</h4><p>Met with the district special education supervisor to review proposed budget changes affecting staffing and services.</p></div><div class="artifact-card"><h4>2025 Kindergarten Enrollment Fair</h4><p>Represented the school at the enrollment fair, answering questions about immersion programs and supports for students with autism.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Including special education in student recognition builds lasting connections with all families. The "Special Education Spotlight" newsletter brings disability awareness and equity to the wider community. Budget review with the district ensures equitable, compliant resource allocation for student services.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">9</div><h3>Operations and Management</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>SUSO Order &amp; Shipping Form</h4><p>Secured a $1,000 Speak Up, Speak Out grant for school safety supplies, managing procurement and communicating plans to staff.</p></div><div class="artifact-card"><h4>Updated Ticket Incentive Guidelines</h4><p>Revised PBIS ticket guidelines for consistency and district alignment, adding inclusive examples for students on behavior charts.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>Securing and organizing the safety grant demonstrates ability in managing funds and improving school operations. Reviewing budget decisions with district administrators ensures equitable compliance with special education law and procedural management.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">10</div><h3>School Improvement</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Library Inclusive Books Recommendations</h4><p>Compiled a list of inclusive children's books organized by disability topics, presented to the librarian to improve representation.</p></div><div class="artifact-card"><h4>Updated Safety Playground Zoning</h4><p>Revised playground zoning and staff supervision assignments incorporating new safety staff for equitable, safe access.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>The inclusive books project ties directly to school improvement through literacy, empathy, and representation. Rewriting PBIS guidelines with inclusive examples supports continuous improvement. Adjusting playground zoning demonstrates thoughtful planning of safe physical activity spaces.</p></div></div></div></div>
+
+<div class="standard-item dse-item"><div class="standard-header" onclick="toggleStandard(this)"><div class="standard-num">11</div><h3>Teacher Standards</h3><div class="standard-toggle">▾</div></div><div class="standard-body"><div class="standard-content"><div class="artifacts-label">Artifacts</div><div class="artifact-card"><h4>Wisconsin Teaching License</h4><p>Multi-subject teaching license demonstrating expertise in educational content, pedagogy, and legal compliance across classroom settings.</p></div><div class="reflection-block"><div class="reflection-label">Reflection</div><p>The multi-subject teaching license represents qualifications to teach across a range of settings and subjects, demonstrating the ability to lead teachers to greater achievements through pedagogical expertise and legal compliance.</p></div></div></div></div>
+</div>
+
+</div></section>
+
+<!-- LICENSES -->
+<section id="licenses"><div class="section-inner reveal">
+<div class="section-header"><div class="section-number">04 — Licenses &amp; Certificates</div><h2 class="section-title">Wisconsin Credentials</h2></div>
+<div class="license-grid">
+<div class="license-item"><div class="license-icon">🔑</div><div><h4>Principal PK–12</h4></div></div>
+<div class="license-item"><div class="license-icon">🔑</div><div><h4>Director of Special Education &amp; Pupil Services PK–12</h4></div></div>
+<div class="license-item"><div class="license-icon">📋</div><div><h4>Early Childhood Birth–3</h4></div></div>
+<div class="license-item"><div class="license-icon">📋</div><div><h4>Elementary Education 1–8</h4></div></div>
+<div class="license-item"><div class="license-icon">📋</div><div><h4>Special Education K–12</h4></div></div>
+<div class="license-item"><div class="license-icon">📋</div><div><h4>English as a Second Language K–12</h4></div></div>
+<div class="license-item"><div class="license-icon">📋</div><div><h4>German K–9</h4></div></div>
+<div class="license-item"><div class="license-icon">📋</div><div><h4>Reading Teacher PK–12</h4></div></div>
+<div class="license-item"><div class="license-icon">📋</div><div><h4>Reading Specialist PK–12</h4><span class="in-progress">In Progress</span></div></div>
+</div>
+</div></section>
+
+<!-- SKILLS -->
+<section class="alt-bg" id="skills"><div class="section-inner reveal">
+<div class="section-header"><div class="section-number">05 — Skills</div><h2 class="section-title">Technical &amp; Professional</h2></div>
+<div class="skills-container">
+<div class="skill-group"><h3><span>🌐</span> World Languages</h3><div class="skill-tags"><span class="skill-tag">German</span><span class="skill-tag">French</span><span class="skill-tag">Spanish</span><span class="skill-tag">Mandarin Chinese</span><span class="skill-tag">ASL</span></div></div>
+<div class="skill-group"><h3><span>💻</span> Technology</h3><div class="skill-tags"><span class="skill-tag">Google Cloud (AI)</span><span class="skill-tag">Microsoft Office</span><span class="skill-tag">Smart Technologies</span></div></div>
+<div class="skill-group"><h3><span>⌨️</span> Development</h3><div class="skill-tags"><span class="skill-tag">HTML5</span><span class="skill-tag">CSS</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Python</span><span class="skill-tag">Java</span><span class="skill-tag">SQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">Node.js</span><span class="skill-tag">JSON / APIs</span><span class="skill-tag">OpenAI</span><span class="skill-tag">LangChain</span></div></div>
+<div class="skill-group"><h3><span>📚</span> Instructional Frameworks</h3><div class="skill-tags"><span class="skill-tag">PBIS</span><span class="skill-tag">Restorative Practices</span><span class="skill-tag">Responsive Classroom</span><span class="skill-tag">Second Step</span><span class="skill-tag">ENVoY</span><span class="skill-tag">Educlimber</span><span class="skill-tag">LETRS / Act 20</span></div></div>
+</div>
+</div></section>
+
+<!-- PUBLICATIONS -->
+<section id="publications"><div class="section-inner reveal">
+<div class="section-header"><div class="section-number">06 — Scholarship</div><h2 class="section-title">Publications &amp; Presentations</h2></div>
+<div class="pub-item"><div class="pub-type">Master's Thesis · 2022</div><h3>"Perceived technology proficiency and coping resilience among world language educators teaching during the coronavirus pandemic."</h3><div class="pub-meta">Neubauer, K. — Concordia College</div></div>
+<div class="pub-item"><div class="pub-type">Workshop · November 16, 2024</div><h3>"Integrating Technology for German Language Acquisition"</h3><div class="pub-meta">German Language School Conference — Brooklyn, NY</div></div>
+<div class="pub-item"><div class="pub-type">Workshop · November 25, 2025</div><h3>"Effective AI Use in Education and Other Fields"</h3><div class="pub-meta">Global School of Brooklyn — Brooklyn, NY</div></div>
+</div></section>
+
+<!-- ORGANIZATIONS -->
+<section class="alt-bg" id="organizations"><div class="section-inner reveal">
+<div class="section-header"><div class="section-number">07 — Organizations</div><h2 class="section-title">Professional Affiliations</h2></div>
+<ul class="org-list">
+<li>American Council on the Teaching of Foreign Languages (ACTFL)</li>
+<li>American Association for Applied Linguistics (AAAL)</li>
+<li>American Association of Teachers of German (AATG)</li>
+<li>French Language Advocates Anchorage (FLAA)</li>
+<li>Signing Student Association for UW-Milwaukee</li>
+<li>German Immersion Foundation (GIF)</li>
+<li>German Immersion Teacher Association</li>
+<li>Goethe-Institut USA</li>
+</ul>
+</div></section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact"><div class="section-inner reveal">
+<div class="section-header"><div class="section-number">08 — Contact</div><h2 class="section-title">Let's Connect</h2><p class="section-subtitle">Interested in collaboration, research, or educational leadership? Reach out.</p></div>
+<div class="contact-grid">
+<a href="mailto:kaneneubauer@gmail.com" class="contact-item"><div class="contact-item-icon">✉</div><span>kaneneubauer@gmail.com</span></a>
+<a href="tel:+14143073359" class="contact-item"><div class="contact-item-icon">📞</div><span>414-307-3359</span></a>
+<a href="https://www.linkedin.com/in/kaneneubauer" target="_blank" class="contact-item"><div class="contact-item-icon">in</div><span>LinkedIn</span></a>
+</div>
+</div></section>
+
+<footer><p>&copy; 2026 Kane Neubauer. All rights reserved. Milwaukee, WI 53210</p></footer>
+
+<script>
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>20));
+const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>observer.observe(el));
+function switchTab(btn){document.querySelectorAll('.portfolio-tab').forEach(t=>{t.classList.remove('active-principal','active-dse')});document.querySelectorAll('.portfolio-panel').forEach(p=>p.classList.remove('active'));const s=btn.dataset.style;btn.classList.add(s==='principal'?'active-principal':'active-dse');document.getElementById(btn.dataset.target).classList.add('active')}
+function toggleStandard(header){header.parentElement.classList.toggle('open')}
+</script>
+</body>
+</html>
